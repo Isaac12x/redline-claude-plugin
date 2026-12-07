@@ -1174,8 +1174,11 @@ function serveReview({ reviewId, file, agentHost, home: home2, fail }) {
     console.error(`redline listening on ${url}`);
     if (files) writeReviewState(files.ready, { url, pid: process.pid });
     if (!reviewId) printQr(url, bindAddress);
-    if (!bindAddress && process.env.REDLINE_NO_OPEN !== "1") spawn("open", [url], { detached: true, stdio: "ignore" }).on("error", () => {
-    }).unref();
+    if (!bindAddress && process.env.REDLINE_NO_OPEN !== "1") {
+      const [cmd, args2] = process.platform === "darwin" ? ["open", [url]] : process.platform === "win32" ? ["rundll32", ["url.dll,FileProtocolHandler", url]] : ["xdg-open", [url]];
+      spawn(cmd, args2, { detached: true, stdio: "ignore", windowsHide: true }).on("error", () => {
+      }).unref();
+    }
     armIdle();
   };
   if (bindAddress === "::") server.listen({ host: bindAddress, port: 0, ipv6Only: false }, onListening);
