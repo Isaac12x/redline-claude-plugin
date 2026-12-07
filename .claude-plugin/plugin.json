@@ -6,7 +6,7 @@
     "email": "ialbetsram@gmail.com",
     "url": "https://redline-connector.ialbetsram.workers.dev/"
   },
-  "version": "0.1.1",
+  "version": "0.2.0",
   "license": "Apache-2.0",
   "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://redline-connector.ialbetsram.workers.dev/privacy",

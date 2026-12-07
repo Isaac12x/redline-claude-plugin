@@ -1,0 +1,12 @@
+{
+  "name": "redline-claude-plugin",
+  "description": "Redline: review responses and markdown files with inline edits and comments.",
+  "owner": { "name": "Isaac AR", "email": "ialbetsram@gmail.com" },
+  "plugins": [
+    {
+      "name": "redline-review",
+      "source": "./",
+      "description": "Review a Response in an interactive redline surface with inline edits, comments, and carries, then apply the submitted changes."
+    }
+  ]
+}
