@@ -5,13 +5,13 @@
   "author": {
     "name": "Isaac AR",
     "email": "ialbetsram@gmail.com",
-    "url": "https://redline-connector.ialbetsram.workers.dev/"
+    "url": "https://fortisvincere.com/tools/redline"
   },
-  "version": "0.2.3",
+  "version": "0.2.4",
   "license": "Apache-2.0",
   "icon": "./.claude-plugin/icon.png",
-  "privacyPolicyUrl": "https://redline-connector.ialbetsram.workers.dev/privacy",
-  "documentationUrl": "https://redline-connector.ialbetsram.workers.dev/",
-  "supportUrl": "https://redline-connector.ialbetsram.workers.dev/support",
-  "termsOfServiceUrl": "https://redline-connector.ialbetsram.workers.dev/terms"
+  "privacyPolicyUrl": "https://fortisvincere.com/tools/redline/privacy",
+  "documentationUrl": "https://fortisvincere.com/tools/redline",
+  "supportUrl": "https://fortisvincere.com/products/support",
+  "termsOfServiceUrl": "https://fortisvincere.com/tools/redline/terms"
 }
