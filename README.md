@@ -6,9 +6,17 @@ Use **⋯ → Export** to save the current review as Markdown or Word, or print 
 
 ## What is included
 
-- **Remote connector** (`.mcp.json`): the `redline` MCP tool for claude.ai and the Claude app. Add it from the plugin directory, or via **Settings → Connectors → Add custom connector** with the URL in `.mcp.json`.
+This plugin contains no executable code: only Markdown and JSON.
+
+- **Remote connector** (`.mcp.json`): the `redline` MCP tool. Add it from the plugin directory, or via **Settings → Connectors → Add custom connector** with the URL in `.mcp.json`.
 - **`chat-surface` skill**: tells Claude to open the review surface for a Response in chat.
-- **`redline` skill and `/redline [file|dir]` command** (Claude Code): review a local markdown file, or this session's Responses, in a browser page on your machine, then Claude applies your changes. Runs `node ${CLAUDE_PLUGIN_ROOT}/skills/redline/bin/redline.js` (one bundled, unminified file; needs Node 20+).
+- **`redline` skill and `/redline [file]` command**: Claude passes a file's contents (or the latest response) to the connector as `markdown`, then applies the returned CriticMarkup Payload.
+
+## Claude Code
+
+The plugin registers the connector in Claude Code, and the tool call works there. The review surface is an interactive MCP App that renders in claude.ai and the Claude app, not in the terminal. In Claude Code the tool returns only a text acknowledgment, so Claude says the review surface opens in claude.ai or the Claude app and asks what to change instead of waiting for Submit.
+
+An offline command-line version exists as a separate project: https://github.com/Isaac12x/redline
 
 ## Install
 
@@ -18,6 +26,6 @@ Use **⋯ → Export** to save the current review as Markdown or Word, or print 
 ## Data and network disclosure
 
 - **Connector (chat)**: Claude calls the `redline` tool on `https://redline-connector.ialbetsram.workers.dev/mcp/claude` with the Response text, any Resolved notes, and any earlier Responses you chose to include. Nothing else is sent, and conversation history is not queried. The Worker keeps no data: no storage, accounts, or analytics. The review surface loads no third-party resources; export and copy actions run locally in your browser. No credentials or account.
-- **Local CLI (Claude Code)**: starts an HTTP server bound to `127.0.0.1` on a random port and opens it in your default browser (`open` on macOS, `xdg-open` on Linux, `rundll32 url.dll` on Windows; set `REDLINE_NO_OPEN=1` to skip). Setting `REDLINE_BIND_ADDRESS` binds another address (for example your LAN IP, for phone review) behind a random token URL; it exits after 30 minutes idle (`REDLINE_TIMEOUT` ms). It makes no outbound network requests and sends nothing to any server. It reads the markdown file you name (or this session's transcripts under `~/.claude/projects` when no file is given) and stores review state and history under `~/.redline`.
+- **No local code runs.** The plugin runs no scripts, spawns no processes, and reads no environment variables or files on its own; Claude reads a file only when you name one.
 
 Privacy policy: https://redline-connector.ialbetsram.workers.dev/privacy

@@ -1,8 +1,8 @@
 ---
-description: Review a markdown file or this session's Responses in a local browser page, then apply the changes
-argument-hint: [file|dir]
+description: Review a markdown file or the latest response with Redline, then apply the changes
+argument-hint: [file]
 ---
 
-Use the redline skill on: $ARGUMENTS
+Use the redline skill on the file named in the command arguments, if any.
 
-Run its flow end to end: start the review, wait for submit, then apply every Redline. If no argument was given, review this session's Responses.
+Call the Redline connector's `redline` tool with the named file's contents (or, if no argument was given, the most recent response) as `markdown`. Wait for the user's Submit, then apply every Redline.

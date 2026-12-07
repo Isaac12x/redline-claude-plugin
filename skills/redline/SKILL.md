@@ -1,23 +1,18 @@
 ---
 name: redline
-description: Review a markdown file or this session's Responses inline in a local browser page, then apply each Redline. Use when the user asks to redline, mark up, or review a file locally.
+description: Review a markdown file or the latest response with the Redline connector, then apply each Redline. Use when the user asks to redline, mark up, or review a file or response.
 license: Apache-2.0
 ---
 
 # redline
 
-1. Always pass `--host claude`.
-2. Run `node ${CLAUDE_PLUGIN_ROOT}/skills/redline/bin/redline.js start [file] --host claude` via Bash. It prints a Review id and URL, then returns. Pass `[file]` only if the user gave one; a directory is valid (its top-level `*.md` files become the Responses, newest is the base).
-   For phone review, set `REDLINE_BIND_ADDRESS` to the computer's reachable address; the CLI prints a token URL and exits after 30 minutes idle. Set `REDLINE_TIMEOUT` to change that idle limit in milliseconds.
-3. Run `node ${CLAUDE_PLUGIN_ROOT}/skills/redline/bin/redline.js wait <id>` via Bash. If the Host limits shell calls, pass `--timeout <ms>` below that limit. On exit 3 or a Host timeout, repeat the wait with the same id.
-4. Read stdout:
-   - Payload: the markdown with each Redline inlined as CriticMarkup; the first line is the legend. A `[reply]` comment after another comment adds a Reply in order; `[reply to resolved, Round N: "…"]` answers a note that remains Resolved. Unchanged runs are elided as `[… unchanged ¶a–b …]` (¶ = paragraph, list item or heading, 1-based in the original); that text is still in the file or Response, so edit only at the marked anchors and leave elided parts untouched. Continue to step 5.
-   - `CANCELLED`: say so and stop.
-   - `NO_CHANGES`: say so and stop.
-   - Exit 2: no Response found; ask the user for a file.
-   - Exit 1: remote review timed out; report the timeout and stop.
-5. Address every Redline at its Anchor, applying it to the file if one was given (the newest `.md` for a directory), else to the selected Responses, then present the revised result. A comment is an instruction about its highlighted text, not text to insert.
-   If the Payload contains carries, return one cohesive rewritten Response integrating each carried point at its target.
-6. Treat the `Unanchored:` list and any trailing note as general feedback and apply it across the whole document.
+Uses the `redline` tool from the Redline connector (registered by this plugin's `.mcp.json`).
 
-Done when each Redline, each Unanchored entry, and the note are reflected in the revision. The user may run `/redline` again on the result for another Review.
+1. Pick the text to review. If the user named a file, read it and pass its contents verbatim as `markdown`. Otherwise pass the most recent assistant response verbatim, including Markdown formatting, lists, and tables.
+2. Call `redline` with `markdown`. Also pass, when available: `prompt` (the user message the Response answers, verbatim), `responses` (earlier Responses, oldest first) with `prompts` (same order and length, `""` if unknown), and `history` (Resolved notes from earlier Payloads, verbatim).
+3. The review surface is an interactive app that renders in claude.ai and the Claude app. If no surface appears (for example in a terminal), do not wait for Submit or claim a review opened. Say the review surface opens in claude.ai or the Claude app, and ask what the user wants changed.
+4. When the user Submits, the tool returns a CriticMarkup Payload. The first line is a legend. Unchanged runs are elided as `[… unchanged ¶a–b …]` (¶ = paragraph, list item or heading, 1-based); that text still exists in the source, so edit only at the marked anchors. A comment is an instruction about its highlighted text, not text to insert.
+5. Apply every Redline at its anchor: edit the named file in place, or reply with the revised paragraphs for a Response. Treat the `Unanchored:` list and any trailing note as general feedback for the whole document. If the Payload has carries, return one cohesive rewrite integrating each carried point at its target.
+6. If the user cancels or there are no changes, say so and invent no edits.
+
+Done when each Redline, each Unanchored entry, and the note are reflected. The user can run `/redline` again on the result for another round.
