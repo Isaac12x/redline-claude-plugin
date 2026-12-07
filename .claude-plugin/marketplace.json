@@ -4,7 +4,7 @@
   "owner": { "name": "Isaac AR", "email": "ialbetsram@gmail.com" },
   "plugins": [
     {
-      "name": "redline-review",
+      "name": "redline",
       "source": "./",
       "description": "Review a Response in an interactive redline surface with inline edits, comments, and carries, then apply the submitted changes."
     }

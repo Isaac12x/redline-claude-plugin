@@ -1,12 +1,13 @@
 {
-  "name": "redline-review",
+  "name": "redline",
+  "displayName": "Redline",
   "description": "Review a Response in an interactive redline surface with inline edits, comments, and carries, then apply the submitted changes.",
   "author": {
     "name": "Isaac AR",
     "email": "ialbetsram@gmail.com",
     "url": "https://redline-connector.ialbetsram.workers.dev/"
   },
-  "version": "0.2.2",
+  "version": "0.2.3",
   "license": "Apache-2.0",
   "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://redline-connector.ialbetsram.workers.dev/privacy",

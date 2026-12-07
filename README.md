@@ -1,6 +1,6 @@
-# Redline Review
+# Redline
 
-Redline Review lets Claude review a Response in an interactive surface with inline edits, comments, and resolved notes. Claude sends the Response text, any Resolved note history, and earlier Responses supplied for a multi-round review to the Redline Worker. The Worker keeps no data, and the plugin does not read conversation history or use shell commands. Submit returns a CriticMarkup Payload to the conversation for Claude to apply.
+Redline lets Claude review a Response in an interactive surface with inline edits, comments, and resolved notes. Claude sends the Response text, any Resolved note history, and earlier Responses supplied for a multi-round review to the Redline Worker. The Worker keeps no data, and the plugin does not read conversation history or use shell commands. Submit returns a CriticMarkup Payload to the conversation for Claude to apply.
 
 Use **⋯ → Export** to save the current review as Markdown or Word, or print its redline view to PDF. Export does not Submit or close the review. Connector file downloads depend on host support; Markdown can fall back to clipboard, while blocked Word or print-document downloads show an open-in-browser notice.
 
@@ -20,8 +20,8 @@ An offline command-line version exists as a separate project: https://github.com
 
 ## Install
 
-- Claude directory: install "Redline Review" from the plugin directory.
-- Claude Code: `/plugin marketplace add Isaac12x/redline-claude-plugin`, then `/plugin install redline-review@redline-claude-plugin`.
+- Claude directory: install "Redline" from the plugin directory.
+- Claude Code: `/plugin marketplace add Isaac12x/redline-claude-plugin`, then `/plugin install redline@redline-claude-plugin`.
 
 ## Data and network disclosure
 
