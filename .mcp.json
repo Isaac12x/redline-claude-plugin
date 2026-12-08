@@ -2,7 +2,7 @@
   "mcpServers": {
     "redline": {
       "type": "http",
-      "url": "https://redline-connector.ialbetsram.workers.dev/mcp/claude"
+      "url": "https://redline.fortisvincere.com/mcp/claude"
     }
   }
 }

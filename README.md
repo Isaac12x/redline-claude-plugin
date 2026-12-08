@@ -25,7 +25,7 @@ An offline command-line version exists as a separate project: https://github.com
 
 ## Data and network disclosure
 
-- **Connector (chat)**: Claude calls the `redline` tool on `https://redline-connector.ialbetsram.workers.dev/mcp/claude` with the Response text, any Resolved notes, and any earlier Responses you chose to include. Nothing else is sent, and conversation history is not queried. The Worker keeps no data: no storage, accounts, or analytics. The review surface loads no third-party resources; export and copy actions run locally in your browser. No credentials or account.
+- **Connector (chat)**: Claude calls the `redline` tool on `https://redline.fortisvincere.com/mcp/claude` with the Response text, any Resolved notes, and any earlier Responses you chose to include. Nothing else is sent, and conversation history is not queried. The Worker keeps no data: no storage, accounts, or analytics. The review surface loads no third-party resources; export and copy actions run locally in your browser. No credentials or account.
 - **No local code runs.** The plugin runs no scripts, spawns no processes, and reads no environment variables or files on its own; Claude reads a file only when you name one.
 
-Privacy policy: https://fortisvincere.com/tools/redline/privacy
+Privacy policy: https://redline.fortisvincere.com/privacy
