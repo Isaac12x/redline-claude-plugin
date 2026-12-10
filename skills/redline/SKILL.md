@@ -17,4 +17,4 @@ Uses the `redline` tool from the Redline connector (registered by this plugin's 
 
 Done when each Redline, each Unanchored entry, and the note are reflected. The user can run `/redline` again on the result for another round.
 
-The user can use **⋯ → Export** to save or print the current review before Submit. An export is a separate review artifact, not a Submit; do not apply its edits or comments unless the user explicitly asks you to.
+The user can use **⋯ → Export** to save the document as Markdown or Word, or print it to PDF, even before the first edit. An export is a separate review artifact, not a Submit; do not apply its edits or comments unless the user explicitly asks you to.
